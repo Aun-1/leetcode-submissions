@@ -21,7 +21,7 @@ the left is operated through a while loop until best not beaten
         left=0
         profit=0
         for right in range(len(prices)):
-            while prices[left]>prices[right]:
+            while prices[left]>prices[right] and left<right:
                 left+=1
             profit=max(profit, prices[right]-prices[left])
         return profit
