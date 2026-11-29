@@ -12,8 +12,9 @@ class Solution:
                     return mid 
                 else:
                     right = mid - 1
-            return right
-                
+            return right #right pointer will be before left in the end 
+            #its a good habit to dry run to figure out wheterh left or right
+
         
         row = findRow(matrix, target)
         left = 0
