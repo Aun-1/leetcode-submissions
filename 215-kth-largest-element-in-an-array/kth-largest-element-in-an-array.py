@@ -23,9 +23,11 @@ class Solution:
         “The heap holds at most k + 1 items at any time.”
         '''
 
-        heap = []
-        for n in nums:
-            heapq.heappush(heap, n)
-            if len(heap) > k:          
-                heapq.heappop(heap)
-        return heap[0] 
+        # heap = []
+        # for n in nums:
+        #     heapq.heappush(heap, n)
+        #     if len(heap) > k:          
+        #         heapq.heappop(heap)
+        # return heap[0] 
+
+        return sorted(nums)[-k]
