@@ -11,13 +11,13 @@ class Solution:
         ships = 0
 
         def BFS(row, column):
-            visited[row][column] = True
+            board[row][column] = '.'                 # sink the start cell
             queue = deque([(row, column)])
             while queue:
                 r, c = queue.popleft()
                 for nr, nc in [(r+1, c), (r-1, c), (r, c+1), (r, c-1)]:
-                    if 0 <= nr < m and 0 <= nc < n and board[nr][nc] == 'X' and not visited[nr][nc]:
-                        board[nr][nc] = True       # mark when adding
+                    if 0 <= nr < m and 0 <= nc < n and board[nr][nc] == 'X':
+                        board[nr][nc] = '.'          # sink when adding
                         queue.append((nr, nc))
 
         # def DFS(row, column):
