@@ -17,17 +17,17 @@ class Solution:
         #     DFS(r-1,c)
         #     DFS(r,c+1)
         #     DFS(r,c-1)
-        visited=set()
+        # visited=set()
         def bfs(start_row, start_col):
             queue = deque([(start_row, start_col)])
             while queue:
                 r, c = queue.popleft()
-                visited.add((start_row, start_col))
-                board[r][c]="U"
+                # visited.add((start_row, start_col))
+                
                 for r_change, c_change in [(1,0),(-1,0),(0,1),(0,-1)]:
                     next_r, next_c = r + r_change, c + c_change
-                    if(0<=next_r<m and 0<=next_c<n and board[next_r][next_c]=="O" and (next_r,next_c) not in visited):
-                        visited.add((next_r,next_c))
+                    if(0<=next_r<m and 0<=next_c<n and board[next_r][next_c]=="O"):
+                        board[next_r][next_c]="U"
                         queue.append((next_r,next_c))
             
         for i in range(m):
