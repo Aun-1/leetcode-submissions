@@ -9,7 +9,7 @@ class Solution:
         digits = "123456789"
         for window_lenth in range(len(str(low)),len(str(high))+1):
             start=0
-            while int(digits[start:start+window_lenth])<=high and start+window_lenth<=9:#123456789 is of len 8
+            while int(digits[start:start+window_lenth])<=high and start+window_lenth<=9:#123456789 is of len 9
                 if int(digits[start:start+window_lenth])>=low:
                     sol.append(int(digits[start:start+window_lenth]))
                 start+=1
