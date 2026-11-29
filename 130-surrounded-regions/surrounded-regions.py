@@ -22,13 +22,11 @@ class Solution:
             queue = deque([(start_row, start_col)])
             while queue:
                 r, c = queue.popleft()
-                # visited.add((start_row, start_col))
-                
                 for r_change, c_change in [(1,0),(-1,0),(0,1),(0,-1)]:
                     next_r, next_c = r + r_change, c + c_change
-                    if(0<=next_r<m and 0<=next_c<n and board[next_r][next_c]=="O"):
-                        board[next_r][next_c]="U"
-                        queue.append((next_r,next_c))
+                    if 0 <= next_r < m and 0 <= next_c < n and board[next_r][next_c] == "O":
+                        board[next_r][next_c] = "U"      # mark when adding
+                        queue.append((next_r, next_c))
             
         for i in range(m):
             for j in range(n):
