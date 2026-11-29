@@ -11,12 +11,12 @@ class Solution:
         ships = 0
 
         def BFS(row, column):
-            board[row][column] = True              # mark the start
+            visited[row][column] = True
             queue = deque([(row, column)])
             while queue:
                 r, c = queue.popleft()
                 for nr, nc in [(r+1, c), (r-1, c), (r, c+1), (r, c-1)]:
-                    if 0 <= nr < m and 0 <= nc < n and board[nr][nc] == 'X':
+                    if 0 <= nr < m and 0 <= nc < n and board[nr][nc] == 'X' and not visited[nr][nc]:
                         board[nr][nc] = True       # mark when adding
                         queue.append((nr, nc))
 
